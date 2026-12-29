@@ -1,30 +1,47 @@
 # TriplumPDF WLX64
 
-Unicode Lister dodatak za Total Commander x64. Koristi isti PDFium render servis kao TriplumPDF EXE.
+Unicode Lister plugin for Total Commander x64. It uses the same PDFium render
+service as the TriplumPDF executable.
 
-## Instalacija
+## Installation
 
-Otvori WLX64 ZIP tasterom Enter u Total Commander-u i potvrdi ponuđenu instalaciju. Paket sadrži `pluginst.inf` u korenu. Total Commander predlaže folder TriplumPDF i registruje Lister dodatak.
+Open the WLX64 ZIP with Enter in Total Commander and confirm installation.
+The package contains pluginst.inf in its root. Total Commander suggests the
+TriplumPDF folder and registers the Lister plugin.
 
-Za ručnu instalaciju raspakuj paket u stalan folder. U Configuration > Options > Plugins > Lister plugins > Configure dodaj `TriplumPDF.wlx64`. Po potrebi ga pomeri iznad drugih PDF dodataka. `pdfium.dll` mora biti u istom folderu. F3 otvara Lister, a Ctrl+Q prikazuje dokument u Quick View panelu.
+For manual installation, extract the package to a permanent folder. In
+Configuration > Options > Plugins > Lister plugins > Configure, add
+TriplumPDF.wlx64. Move it above other PDF plugins if needed. Keep pdfium.dll
+beside it. F3 opens Lister and Ctrl+Q opens Quick View.
 
-Toolbar je dostupan u Lister i Quick View prikazu. Sadrži navigaciju, zumiranje, 100%, Fit Page, Fit Width i rotaciju. Broj strane i zoom se prikazuju kada ima dovoljno prostora.
+## Features
 
-Podržani su Unicode nazivi, promena fajla, zumiranje Ctrl + točkić, skrolovanje, Page Up/Down, izbor i kopiranje teksta, pretraga i PDF lozinke. Pretraga boji sve pogotke na prikazanoj stranici, a aktivni pogodak je tamniji. Skenirani dokument bez tekstualnog sloja nema tekst za pretragu. Lozinka se ne čuva.
+The Lister and Quick View toolbar provides navigation, zoom, 100%, Fit Page,
+Fit Width and rotation. Page number and zoom are shown when space permits.
 
-## Build i provera
+Unicode filenames, switching files, Ctrl+wheel zoom, scrolling, Page Up/Down,
+text selection and copying, search and PDF passwords are supported. Search
+highlights all matches on the displayed page, with a darker active match.
+Scanned documents without a text layer cannot be searched. Passwords are not saved.
 
-Iz foldera projekta pokreni
+## Build and verification
 
-```powershell
+From the project folder:
+
+~~~powershell
 .\Wlx\Build-TriplumPDFWlx.ps1 -Config Debug
 .\Wlx\Build-TriplumPDFWlx.ps1 -Package
 python Tests/Smoke/Test-Wlx.py --config Release
-python Tests/Smoke/Test-WlxPackage.py Distribution/WLX64/TriplumPDF-<verzija>-wlx64.zip
-```
+python Tests/Smoke/Test-WlxPackage.py Distribution/WLX64/TriplumPDF-<version>-wlx64.zip
+~~~
 
-Build pravi DLL i kopiju sa nastavkom `.wlx64` uz PDFium. Paket je u Distribution/WLX64. Skripta za proveru koristi skrivene probne prozore i ne menja podešavanja Total Commander-a.
+The build creates a DLL and a .wlx64 copy with PDFium. The package is written
+to Distribution/WLX64. Verification uses hidden test windows and does not
+change Total Commander settings.
 
-## Ugovor i ograničenja
+## ABI and limitations
 
-Izvozi prate [WLX SDK](https://github.com/ghisler/WLX-SDK). Svaka instanca ima sopstveni dokument i keš. PDFium pozivi su serijalizovani u okviru modula. Zatvaranje čeka završetak aktivnog PDFium poziva. Pretraga preko Lister-a čeka rezultat najviše 15 sekundi. Pravi F3 i Ctrl+Q u Total Commander-u zahtevaju korisničku proveru.
+Exports follow the [WLX SDK](https://github.com/ghisler/WLX-SDK). Each instance
+has its own document and cache. PDFium calls are serialized within the module.
+Closing waits for the active PDFium call to finish. Lister search waits up to
+15 seconds for a result. F3 and Ctrl+Q behavior should be checked in Total Commander.

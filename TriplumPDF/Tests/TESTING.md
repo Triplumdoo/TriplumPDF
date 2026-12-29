@@ -1,43 +1,63 @@
-# Testiranje
+# Testing
 
-Sintetički two-pages.pdf sadrži dve stranice različitih dimenzija i tekst za pretragu.
+The synthetic two-pages.pdf contains two pages of different sizes and text for
+searching.
 
-Posle .\Build-TriplumPDF.ps1 pokreni .\Tests\Smoke\Test-Pdf.ps1. Za Release koristi -Config Release. Proba koristi objavljeni EXE i njegov PDFium DLL. Proverava renderovanje, pretragu, rotaciju i nedostajući fajl.
+After .\Build-TriplumPDF.ps1, run .\Tests\Smoke\Test-Pdf.ps1. Use -Config
+Release for a Release build. The test uses the published executable and its
+PDFium DLL to check rendering, search, rotation and missing files.
 
-Ručno proveriti izbor i kopiranje teksta, skrolovanje, zum, Fit Page i Fit Width, promenu DPI-ja i teme, Esc, šifrovane i oštećene dokumente. Performanse se mere headless probama ispod.
+Manually check text selection and copying, scrolling, zoom, Fit Page and Fit
+Width, DPI and theme changes, Esc, encrypted PDFs and damaged documents.
+The headless tests below measure performance.
 
-Na Windows-u se navigacija točkićem i skrolovanje uvećane stranice proveravaju pomoću python Tests/Smoke/Test-MouseWheel.py posle Debug builda. Proba koristi zaseban desktop i privremenu kopiju aplikacije.
+On Windows, run python Tests/Smoke/Test-MouseWheel.py after a Debug build to
+check wheel navigation and scrolling on enlarged pages. The test uses a
+separate desktop and a temporary copy of the application. It also checks the
+search count, next and previous matches, and wraparound navigation.
 
-Ista proba proverava brojač pretrage, sledeći i prethodni pogodak i kružnu navigaciju između stranica.
+## Headless phase 1 verification
 
-## Headless provera faze 1
+After a Debug or Release build, run from the project folder:
 
-Posle Debug ili Release builda pokreni iz foldera projekta
-
-```powershell
+~~~powershell
 python Tests/Smoke/Test-Phase1.py --config Release
-python Tests/Smoke/Test-Package.py Distribution/Portable/TriplumPDF-<verzija>-win64-portable.zip
-```
+python Tests/Smoke/Test-Package.py Distribution/Portable/TriplumPDF-<version>-win64-portable.zip
+~~~
 
-Prva proba pokreće EXE bez prozora i proverava Unicode putanju, dokument sa slikom bez teksta, 100 stranica, šifrovan dokument, pogrešnu lozinku, oštećen i nedostajući fajl. Proverava i pretragu, rotaciju, promenu zuma i 120 brzih zahteva po dokumentu. `--report putanja.json` čuva merenja. Druga proba raspakuje ZIP u privremeni folder, poredi SHA-256 EXE-a i PDFium-a i ponavlja prvu probu iz paketa.
+The first test runs the executable without a window and checks Unicode paths,
+image-only documents, 100 pages, encrypted documents, incorrect passwords,
+damaged and missing files. It also checks search, rotation, zoom and 120 rapid
+requests per document. Use --report <path>.json to save measurements.
+The second test extracts the ZIP, compares SHA-256 hashes of the executable
+and PDFium, and repeats the first test from the package.
 
-`first_ms` meri vreme od predaje zahteva do prvog rendera u radnoj niti. `sequence_ms` meri 12 uzastopnih rendera. `process_ms` uključuje pokretanje i završavanje headless procesa. Memorija obuhvata ceo proces tokom probe. Ova merenja ne obuhvataju vreme do prvog vidljivog VCL kadra.
+first_ms measures the time from request submission to the first worker-thread
+render. sequence_ms measures 12 consecutive renders. process_ms includes
+process startup and shutdown. Memory covers the entire process during the test.
+These measurements exclude time to the first visible VCL frame.
 
-Sintetički PDF-ovi su uključeni u repozitorijum. Za ponovno generisanje novih testnih podataka potrebni su Python, reportlab i Pillow. Lozinka sintetičkog dokumenta prosleđuje se samo probnom procesu.
+Synthetic PDFs are included. Regenerating them requires Python, reportlab and
+Pillow. The synthetic document password is passed only to the test process.
 
-Regresione probe proveravaju spajanje znakova u oznaku po redu, boje običnog i fokusiranog pogotka, prelazak na sledeći pogodak i zadržavanje oznaka posle rotacije. WLX ABI proba je u Tests/Smoke/Test-Wlx.py.
+Regression tests check merging character highlights by line, normal and active
+match colors, next-match navigation and retaining highlights after rotation.
+The WLX ABI test is in Tests/Smoke/Test-Wlx.py. Its smoke test sends toolbar
+hover and leave messages through a hidden host. Visually check for flicker
+in Total Commander.
 
-WLX smoke proba salje poruke prelaska kursora i napustanja toolbara kroz skriveni host. Vizuelno proveriti odsustvo treperenja u Total Commander-u.
+## Extended verification
 
-Proširena proba generiše privremene PDF-ove sa 1.000 tekstualnih stranica i 20 slikovnih stranica, proverava pretragu poslednje stranice i skraćene datoteke. Pokretanje iz foldera projekta
+The extended test generates temporary PDFs with 1,000 text pages and 20 image
+pages, checks search on the last page and tests truncated files.
 
-```powershell
+~~~powershell
 python Tests/Smoke/Test-Extended.py --config Release
 python Tests/Smoke/Test-Wlx.py --config Release
-```
+~~~
 
-WLX proba proverava promenu veličine i teme, ponovljeno otvaranje i zatvaranje i broj GDI, USER i procesnih handle-ova.
-
-Navigacija proverava objedinjavanje brzih zahteva, maksimalno čekanje i otkazivanje.
-WLX proba šalje točkić na prvoj i poslednjoj strani i niz Page Up/Down poruka.
-EXE proba koristi zaseban desktop i proverava skrolovanje, zum i pretragu.
+The WLX test checks resizing, themes, repeated opening and closing, and GDI,
+USER and process handle counts. Navigation tests cover coalescing of rapid
+requests, maximum wait time and cancellation. Wheel tests cover the first and
+last pages and Page Up/Down messages. The executable test uses a separate
+desktop to check scrolling, zoom and search.
