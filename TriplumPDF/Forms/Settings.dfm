@@ -1,0 +1,2 @@
+inherited SettingsForm: TSettingsForm
+end

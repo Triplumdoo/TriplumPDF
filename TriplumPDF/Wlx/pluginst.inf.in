@@ -1,0 +1,6 @@
+[plugininstall]
+description=TriplumPDF - PDF Lister (64-bit)
+version=__VERSION__
+type=wlx
+file=TriplumPDF.wlx64
+defaultdir=TriplumPDF

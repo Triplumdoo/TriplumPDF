@@ -1,0 +1,12 @@
+**/Win32/
+**/Win64/
+**/Distribution/
+**/__history/
+**/__recovery/
+*.dcu
+*.dproj.local
+*.identcache
+*.err
+*.log
+*.ini
+*.lock

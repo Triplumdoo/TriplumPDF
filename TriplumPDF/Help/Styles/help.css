@@ -1,0 +1,23 @@
+/* Triplum local help typography and layout */
+:root {
+  color-scheme: light dark;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  background: Canvas;
+  color: CanvasText;
+}
+body {
+  max-width: 48rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.15rem; }
+nav { border-bottom: 1px solid GrayText; padding-bottom: .7rem; }
+a { color: LinkText; }
+img { max-width: 100%; height: auto; }
+code, pre { font-family: Consolas, monospace; }
+pre { overflow-x: auto; }
